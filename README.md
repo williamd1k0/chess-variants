@@ -26,6 +26,13 @@ make mode=dynasty
 
 A chess variant inspired by Kirby games, where capturing a piece also copies its type to the capturing piece.
 
+### Rules
+- When a piece captures another piece, the capturing piece immediately changes its type to match the captured piece.
+- Kings are immune to copying: a king cannot copy another piece, and no piece can copy a king.
+- Pawns cannot be copied (they are like the Waddle Dee of chess). However, a pawn that captures another piece will copy that piece’s type.
+- Any other piece (Queen, Rook, Bishop, Knight) can be copied and may copy any other piece except kings and pawns.
+- Example: if a bishop captures a rook, that bishop becomes a rook immediately and will move as a rook on subsequent turns.
+
 ### Building
 
 ```sh
