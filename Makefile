@@ -1,25 +1,23 @@
-CXX = g++
-CXXFLAGS = -std=c++11 -Wall -Wextra
-LDFLAGS = -lSDL2 -lSDL2_ttf
-mode = classic
+ODIN ?= odin
+mode ?= classic
 
-ifeq ($(mode), classic)
+ifeq ($(mode),classic)
 	TARGET = chess
-else ifeq ($(mode), dynasty)
-	CXXFLAGS += -DDYNASTY_MODE
+else ifeq ($(mode),dynasty)
 	TARGET = chess-dynasty
-else ifeq ($(mode), copy)
-	CXXFLAGS += -DCOPY_MODE
+else ifeq ($(mode),copy)
 	TARGET = chess-copy
 else
 	$(error Invalid mode specified. Use 'classic', 'dynasty', or 'copy'.)
 endif
-SOURCE = main.cpp
 
 all: $(TARGET)
 
-$(TARGET): $(SOURCE)
-	$(CXX) $(CXXFLAGS) -o $(TARGET) $(SOURCE) $(LDFLAGS)
+$(TARGET): $(wildcard *.odin) assets/fonts/DejaVuSans.ttf Makefile
+	$(ODIN) build . -define:MODE=$(mode) -out:$@
+
+check:
+	$(ODIN) check . -define:MODE=$(mode)
 
 clean:
 	rm -f $(TARGET)
@@ -27,4 +25,4 @@ clean:
 run: $(TARGET)
 	./$(TARGET)
 
-.PHONY: all clean run
+.PHONY: all check clean run

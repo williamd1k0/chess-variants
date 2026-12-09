@@ -3,7 +3,13 @@
 This repository contains implementations of some chess variants I came up with.
 This code was ~95% written by AI, with some minor adjustments.
 
-SDL2 is used for rendering, and the code is written in C++.
+The game is written in Odin and uses `vendor:raylib`. Build and play locally with Odin and Make. Each executable embeds DejaVu Sans for its chess symbols.
+
+```sh
+make run # Classic
+make run mode=dynasty
+make run mode=copy
+```
 
 ## Dynasty Chess
 
